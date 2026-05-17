@@ -1,0 +1,6 @@
+target
+.git
+.idea
+.cursor
+node_modules
+uploads

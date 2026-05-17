@@ -1,0 +1,44 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/vanshavriksh}
+    username: ${DB_USERNAME:pws}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    defer-datasource-initialization: false
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  sql:
+    init:
+      mode: always
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  admin:
+    bootstrap-username: ${ADMIN_USERNAME:admin}
+    bootstrap-password: ${ADMIN_PASSWORD:admin}
+  auth:
+    max-login-attempts: ${MAX_LOGIN_ATTEMPTS:5}
+    login-window-ms: ${LOGIN_WINDOW_MS:900000}
+  cors:
+    allowed-origins: ${APP_CORS_ORIGINS:http://localhost:*,http://127.0.0.1:*}
+  upload:
+    dir: ${UPLOAD_DIR:uploads}
+  cloudinary:
+    cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+    api-key: ${CLOUDINARY_API_KEY:}
+    api-secret: ${CLOUDINARY_API_SECRET:}
+  dev:
+    reseed-on-start: ${APP_DEV_RESEED_ON_START:false}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
